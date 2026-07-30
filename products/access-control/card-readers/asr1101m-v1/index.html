@@ -48,7 +48,7 @@
         h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--tf-dark); }
         .container-custom { max-width: 1440px; margin: 0 auto; padding: 0 30px; }
 
-        /* --- HEADER --- */
+        /* --- HEADER (with full products dropdown) --- */
         .header-fix { width: 100%; position: fixed; top: 0; z-index: 1030; min-height: var(--header-height); background: #ffffff; border-bottom: 1px solid rgba(0,0,0,0.08); box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
         .header-container { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: var(--header-height); }
         .logo-img { height: 60px; width: auto; object-fit: contain; }
@@ -59,6 +59,7 @@
         .nav-item-dropdown { position: static; height: 100%; display: flex; align-items: center; }
         .dropdown-menu-custom { position: absolute; top: var(--header-height); left: 0; right: 0; width: 100vw; background: #fff; box-shadow: 0 15px 40px rgba(0,0,0,0.15); border-top: 3px solid var(--tf-yellow); border-radius: 0 0 8px 8px; padding: 30px; max-height: calc(100vh - 150px); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-20px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s; z-index: 1100; pointer-events: none; display: flex; justify-content: center; }
         .dropdown-inner { max-width: 1440px; width: 100%; margin: 0 auto; padding: 0 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: left; }
+        .nav-item-dropdown:first-child .dropdown-inner { grid-template-columns: repeat(3, 1fr); max-width: 1200px; }
         .nav-item-dropdown:hover .dropdown-menu-custom { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
         .dropdown-category { color: var(--tf-blue); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 5px 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 3px; }
         .dropdown-link { color: #4b5563; font-size: 13px; font-weight: 500; padding: 6px 0; display: block; transition: var(--transition); }
@@ -77,7 +78,7 @@
             .nav-item-dropdown { width: 100%; flex-direction: column; align-items: flex-start; height: auto; }
             .dropdown-menu-custom { position: static; width: 100%; opacity: 1; visibility: visible; display: none; box-shadow: none; border-top: none; padding: 10px 30px 20px; background: #f9f9f9; transform: none; max-height: none; pointer-events: auto; }
             .nav-item-dropdown.active .dropdown-menu-custom { display: block; }
-            .dropdown-inner { grid-template-columns: repeat(2, 1fr); padding: 0; }
+            .dropdown-inner, .nav-item-dropdown:first-child .dropdown-inner { grid-template-columns: repeat(2, 1fr); padding: 0; }
             .dropdown-parent-link i { transition: transform 0.3s; }
             .nav-item-dropdown.active > .dropdown-parent-link i { transform: rotate(180deg); }
         }
@@ -189,33 +190,82 @@
         .related-card h4 { font-size: 16px; margin: 10px 0 5px; }
         .related-card p { font-size: 12px; color: var(--tf-blue); font-weight: 600; }
         
-        /* Footer */
-        .footer { background: #0b111a; color: #aaa; margin-top: 60px; padding-top: 70px; }
-        .footer-container { max-width: 1440px; margin: 0 auto; padding: 0 30px; display: grid; grid-template-columns: 2fr 1fr 1.5fr 1.5fr; gap: 40px; }
-        .footer h5 { color: #fff; margin-bottom: 25px; font-weight: 700; }
-        .footer p { color: #9ca3af; font-size: 14px; line-height: 1.8; margin-bottom: 10px; }
-        .footer i { color: var(--tf-yellow); margin-right: 10px; width: 20px; text-align: center; }
-        .footer .btn-link { color: #60a5fa; display: block; margin-bottom: 12px; font-size: 14px; transition: var(--transition); }
-        .footer .btn-link:hover { color: var(--tf-yellow); padding-left: 8px; }
-        .newsletter-box { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
-        .form-control { flex: 1; padding: 12px 15px; border: 1px solid #374151; background: #1f2937; color: white; border-radius: 50px; outline: none; }
-        .btn-primary { background: var(--tf-blue); border: none; padding: 0 24px; border-radius: 50px; color: white; font-weight: 600; cursor: pointer; }
-        .social-links { display: flex; gap: 15px; margin-top: 25px; }
-        .btn-square { width: 40px; height: 40px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--tf-white); transition: var(--transition); }
-        .btn-square:hover { background: var(--tf-blue); transform: translateY(-3px); }
-        .copyright { background: #05080c; padding: 25px; text-align: center; margin-top: 60px; font-size: 13px; color: #6b7280; }
+        /* ===== FOOTER - MATCHING TEMPLATE ===== */
+        .footer {
+            background: #0b111a; 
+            color: #aaa; 
+            margin-top: 60px; 
+            padding-top: 80px; 
+            font-size: 14px;
+        }
+        .footer h5 { 
+            color: #fff; 
+            margin-bottom: 30px; 
+            font-weight: 700; 
+        }
+        .footer-container {
+            max-width: 1440px; 
+            margin: 0 auto; 
+            padding: 0 30px;
+            display: grid; 
+            grid-template-columns: 2fr 1fr 1.5fr 1.5fr; 
+            gap: 40px;
+        }
+        .footer p { 
+            color: #9ca3af; 
+            font-size: 14px; 
+            line-height: 1.8; 
+            margin-bottom: 10px; 
+        }
+        .footer i { 
+            color: var(--tf-yellow); 
+            margin-right: 10px; 
+            width: 20px; 
+            text-align: center; 
+        }
+        .footer .btn-link { 
+            color: #007bff !important;
+            display: inline-block; 
+            margin-bottom: 12px; 
+            font-size: 14px; 
+            transition: 0.3s;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .footer .btn-link:hover { 
+            color: var(--tf-yellow) !important; 
+            padding-left: 8px; 
+            background: transparent;
+            text-decoration: none !important;
+        }
+        .copyright {
+            background: #05080c; 
+            padding: 25px; 
+            margin-top: 60px; 
+            color: #6b7280; 
+            font-size: 13px;
+            text-align: center; 
+            border-top: 1px solid #1a222e;
+        }
+        
+        @media (max-width: 991px) { 
+            .footer-container { grid-template-columns: 1fr 1fr; } 
+        }
+        @media (max-width: 576px) { 
+            .footer-container { grid-template-columns: 1fr; gap: 30px; } 
+            .footer { padding-top: 60px; } 
+            .footer h5 { margin-bottom: 20px; } 
+        }
         
         @media (max-width: 992px) {
             .product-overview { flex-direction: column; padding: 24px; }
             .product-info { padding-left: 0; margin-top: 30px; }
             .related-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-container { grid-template-columns: 1fr 1fr; }
             .spec-table td { display: block; width: 100%; }
             .spec-label { width: 100%; }
         }
         @media (max-width: 576px) {
             .related-grid { grid-template-columns: 1fr; }
-            .footer-container { grid-template-columns: 1fr; }
             .product-title { font-size: 24px; }
         }
         .scroll-target { scroll-margin-top: 140px; }
@@ -223,7 +273,7 @@
 </head>
 <body>
 
-<!-- ================= HEADER WITH FULL DROPDOWNS ================= -->
+<!-- ================= HEADER (FULL DROPDOWNS - MATCHING TEMPLATE) ================= -->
 <header>
     <div id="navBox" class="header-fix">
         <div class="header-container">
@@ -233,41 +283,32 @@
                 </a>
             </div>
             
-            <!-- NAVIGATION WITH FULL DROPDOWNS -->
             <nav id="mainNav" class="nav-menu">
-                
-                <!-- SOLUTIONS DROPDOWN (FULL) -->
+                <!-- SOLUTIONS DROPDOWN -->
                 <div class="nav-item-dropdown">
                     <a href="/solutions/index.html" class="nav-link-custom dropdown-parent-link">
                         Solutions <i class="fa fa-angle-down ms-1" style="font-size:11px;"></i>
                     </a>
                     <div class="dropdown-menu-custom">
                         <div class="dropdown-inner">
-                            <!-- Buildings -->
                             <div>
                                 <div class="dropdown-category">Buildings</div>
                                 <a href="/solutions/residential/index.html" class="dropdown-link">Residential</a>
                                 <a href="/solutions/office/index.html" class="dropdown-link">Office Buildings</a>
                                 <a href="/solutions/hotel-smart-security/index.html" class="dropdown-link">Hotels & Hospitality</a>
                                 <a href="/solutions/smart-campus-hub/index.html" class="dropdown-link">Educational Institutions</a>
-                                <a href="/solutions/retail/index.html" class="dropdown-link">Shopping Malls</a>
                             </div>
-                            <!-- Infrastructure -->
                             <div>
                                 <div class="dropdown-category">Infrastructure</div>
                                 <a href="/solutions/smart-hospital-access/index.html" class="dropdown-link">Hospitals & Healthcare</a>  
                                 <a href="/solutions/airport/index.html" class="dropdown-link">Airports</a>
                                 <a href="/solutions/industrial/index.html" class="dropdown-link">Smart Factories</a>
                                 <a href="/solutions/ipdc/index.html" class="dropdown-link">Data Centers (IPDC)</a>
-                                <a href="/solutions/smart-port-platform/index.html" class="dropdown-link">Smart Ports</a>  
                             </div>
-                            <!-- City Systems -->
                             <div>
                                 <div class="dropdown-category">City Systems</div>
                                 <a href="/solutions/smart-city/index.html" class="dropdown-link">Smart Cities</a>
                                 <a href="/solutions/traffic/index.html" class="dropdown-link">Smart Traffic</a>
-                                <a href="/solutions/sports-center-automation/index.html" class="dropdown-link">Sports & Stadiums</a>
-                                <a href="/solutions/parking-lots/index.html" class="dropdown-link">Parking Lots</a>
                                 <a href="/solutions/energy-carbon-optimization/index.html" class="dropdown-link">Energy</a>
                                 <a href="/solutions/index.html" class="more-link">View All Solutions →</a>
                             </div>
@@ -275,7 +316,7 @@
                     </div>
                 </div>
                 
-                <!-- PRODUCTS DROPDOWN (FULL) -->
+                <!-- PRODUCTS DROPDOWN - FULL 7 COLUMNS (MATCHING TEMPLATE) -->
                 <div class="nav-item-dropdown">
                     <a href="/products/index.html" class="nav-link-custom dropdown-parent-link">
                         Products <i class="fa fa-angle-down ms-1" style="font-size:11px;"></i>
@@ -364,7 +405,6 @@
                     </div>
                 </div>
                 
-                <!-- Regular Navigation Links -->
                 <a href="/technologies/index.html" class="nav-link-custom">Technologies</a>
                 <a href="/projects/index.html" class="nav-link-custom">Projects</a>
                 <a href="/about/index.html" class="nav-link-custom">About</a>
@@ -509,12 +549,12 @@
     <div class="container-custom">
         <h2 class="section-title" style="margin-bottom: 40px;">Related Products</h2>
         <div class="related-grid">
-            <a href="/products/access-control/card-readers/asr2115a.html" class="related-card">
+            <a href="/products/access-control/card-readers/asr2115a/index.html" class="related-card">
                 <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/access-control/card-readers/asr2115a.png" alt="ASR2115A">
                 <h4>ASR2115A</h4>
                 <p>Waterproof QR Code Reader</p>
             </a>
-            <a href="/products/access-control/card-readers/asr1101m-d-v1.html" class="related-card">
+            <a href="/products/access-control/card-readers/asr1101m-d-v1/index.html" class="related-card">
                 <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/access-control/card-readers/asr1101m-d-v1.png" alt="ASR1101M-D-V1">
                 <h4>ASR1101M-D-V1</h4>
                 <p>Vandal-proof ID Card Reader</p>
@@ -533,7 +573,7 @@
     </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ================= FOOTER - MATCHING TEMPLATE ================= -->
 <footer class="footer">
     <div class="footer-container">
         <div>
@@ -544,12 +584,12 @@
         </div>
         <div>
             <h5>Quick Links</h5>
-            <a class="btn-link" href="/index.html">Home</a>
-            <a class="btn-link" href="/about/index.html">About Us</a>
-            <a class="btn-link" href="/solutions/index.html">Solutions</a>
-            <a class="btn-link" href="/projects/index.html">Projects</a>
-            <a class="btn-link" href="/products/index.html">Products</a>
-            <a class="btn-link" href="/technologies/index.html">Technologies</a>
+            <a class="btn-link" href="/index.html">Home</a><br>
+            <a class="btn-link" href="/about/index.html">About Us</a><br>
+            <a class="btn-link" href="/solutions/index.html">Solutions</a><br>
+            <a class="btn-link" href="/projects/index.html">Projects</a><br>
+            <a class="btn-link" href="/products/index.html">Products</a><br>
+            <a class="btn-link" href="/technologies/index.html">Technologies</a><br>
             <a class="btn-link" href="/contact/index.html">Contact</a>
         </div>
         <div>
@@ -560,21 +600,18 @@
         <div>
             <h5>Connect With Us</h5>
             <p>Get smart building & automation updates.</p>
-            <div class="newsletter-box">
-                <input class="form-control" type="email" placeholder="Your email">
-                <button class="btn-primary">Subscribe</button>
+            <div style="display:flex; gap:15px; justify-content:flex-start; margin-top:15px; flex-wrap:wrap;">
+                <a href="#" title="Chat on WeChat" style="color:#9ca3af;font-size:24px;transition:0.3s;" onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.1)'" onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'"><i class="fab fa-weixin"></i></a>
+                <a href="#" target="_blank" title="Chat on Telegram" style="color:#9ca3af;font-size:24px;transition:0.3s;" onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.1)'" onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'"><i class="fab fa-telegram"></i></a>
+                <a href="#" target="_blank" title="Chat on WhatsApp" style="color:#9ca3af;font-size:24px;transition:0.3s;" onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.1)'" onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'"><i class="fab fa-whatsapp"></i></a>
             </div>
-            <div class="social-links">
-                <a href="#" class="btn-square"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" class="btn-square"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" class="btn-square"><i class="fab fa-twitter"></i></a>
-                <a href="#" class="btn-square"><i class="fab fa-weixin"></i></a>
+            <div style="text-align:left; margin-top:15px;">
+                <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/home/QR-code.jpg" alt="WeChat QR Code" style="width:100px; height:100px; border-radius:10px; border:1px solid #ddd; padding:5px; background:#fff;">
+                <p style="font-size:11px; color:#6b7280; margin-top:8px;">Scan QR to connect</p>
             </div>
         </div>
     </div>
-    <div class="copyright">
-        © 2026 Tongfang BMS System Integration PLC. All Rights Reserved.
-    </div>
+    <div class="copyright">© 2026 Tongfang BMS System Integration PLC. All Rights Reserved.</div>
 </footer>
 
 <script>

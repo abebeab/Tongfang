@@ -86,60 +86,10 @@
         }
 
         .logo-img {
-            height: 60px;   /* best fit inside 80px header */
+            height: 60px;
             width: auto;
             object-fit: contain;
             display: block;
-        }
-        
-        /* ===== UPDATED PRODUCT NAVIGATION BAR - MATCHING TEMPLATE ===== */
-        .product-nav-bar {
-            position: sticky; 
-            top: 80px; 
-            z-index: 1020;
-            background: #fff; 
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-        }
-
-        /* Custom Breadcrumb in Nav Bar */
-        .nav-breadcrumb .breadcrumb-item a {
-            color: #666; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            font-size: 12px; 
-            letter-spacing: 0.5px; 
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .nav-breadcrumb .breadcrumb-item a:hover, 
-        .nav-breadcrumb .breadcrumb-item.active a {
-            color: var(--tf-blue);
-        }
-
-        .nav-breadcrumb .breadcrumb-item+.breadcrumb-item::before {
-            content: "|"; 
-            color: #ccc; 
-            padding: 0 10px;
-        }
-
-        /* Active breadcrumb highlight */
-        .nav-breadcrumb .breadcrumb-item.active a {
-            color: var(--tf-blue) !important;
-            font-weight: 800;
-        }
-
-        .nav-breadcrumb .breadcrumb-item.active::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -6px;
-            width: 100%;
-            height: 3px;
-            background: var(--tf-yellow);
-            border-radius: 10px;
         }
         
         /* Desktop Menu */
@@ -164,15 +114,28 @@
             letter-spacing: 0.5px;
         }
         
-        .nav-link-custom:hover { 
+        .nav-link-custom:hover,
+        .nav-link-custom.active { 
             color: var(--tf-yellow); 
+        }
+        
+        .nav-link-custom.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--tf-yellow);
+            border-radius: 3px;
         }
         
         .header-fix.scrolled .nav-link-custom { 
             color: var(--tf-dark); 
         }
         
-        .header-fix.scrolled .nav-link-custom:hover { 
+        .header-fix.scrolled .nav-link-custom:hover,
+        .header-fix.scrolled .nav-link-custom.active { 
             color: var(--tf-blue); 
         }
         
@@ -183,7 +146,7 @@
             gap: 5px;
         }
         
-        /* ===== FULL-WIDTH DROPDOWNS ===== */
+       /* ===== FULL-WIDTH DROPDOWNS ===== */
 .nav-item-dropdown { 
     position: static; 
     height: 100%; 
@@ -304,7 +267,7 @@
 .more-link:hover {
     padding-left: 5px;
 }
-
+        
         /* Mobile Menu Toggle */
         .mobile-toggle { 
             display: none; 
@@ -320,11 +283,11 @@
             color: var(--tf-dark) !important; 
         }
         
-        /* ===== HERO SECTION - FIXED ===== */
+        /* ===== HERO SECTION - EXACT TEMPLATE ===== */
         .hero-section {
             height: 70vh;
             min-height: 300px;
-            background:url("https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Control_Panels/FW2105/FACP-hero.png");
+           background:url("https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Control_Panels/FW2105/FACP-hero.png");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -345,47 +308,111 @@
             margin-bottom: 1rem;
         }
         
-        /* ===== PRODUCT NAVIGATION BAR ===== */
+        /* ===== UPDATED PRODUCT NAVIGATION BAR - MATCHING TEMPLATE ===== */
         .product-nav-bar {
-            background: var(--tf-white);
+            position: sticky; 
+            top: 80px; 
+            z-index: 1010;
+            background: #fff; 
             padding: 15px 0;
-            border-bottom: 1px solid var(--tf-gray-light);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            position: sticky;
-            top: var(--header-height);
-            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        /* Custom Breadcrumb in Nav Bar */
+        .nav-breadcrumb .breadcrumb-item a {
+            color: #666; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            font-size: 12px; 
+            letter-spacing: 0.5px; 
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-breadcrumb .breadcrumb-item a:hover, 
+        .nav-breadcrumb .breadcrumb-item.active a {
+            color: var(--tf-blue);
+        }
+
+        .nav-breadcrumb .breadcrumb-item+.breadcrumb-item::before {
+            content: "|"; 
+            color: #ccc; 
+            padding: 0 10px;
+        }
+
+        /* Active breadcrumb highlight */
+        .nav-breadcrumb .breadcrumb-item.active a {
+            color: var(--tf-blue) !important;
+            font-weight: 800;
+        }
+
+        .nav-breadcrumb .breadcrumb-item.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 3px;
+            background: var(--tf-yellow);
+            border-radius: 10px;
         }
         
-        .product-nav-container {
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 0 20px;
+        /* Parent link styling for breadcrumb */
+        .breadcrumb-item.parent-link a {
+            position: relative;
+            padding-right: 18px;
+        }
+
+        .breadcrumb-item.parent-link a::after {
+            content: "›";
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 14px;
         }
         
-        /* ===== YOUR EXISTING PRODUCT & IMAGE ZOOM STYLES ===== */
+        /* ===== PRODUCT SECTION STYLES ===== */
         .product-section { padding: 80px 0; }
         
         .main-image-stage {
             width: 100%; height: 500px; border: 1px solid var(--tf-gray-light);
             border-radius: var(--card-radius); display: flex; align-items: center;
             justify-content: center; position: relative; background: #fff;
-            cursor: crosshair; overflow: hidden;
+            cursor: crosshair;
+            overflow: hidden;
         }
 
-        .main-image { max-width: 90%; max-height: 90%; object-fit: contain; }
+        .main-image { max-width: 90%; max-height: 90%; object-fit: contain; pointer-events: none; }
 
-        /* THE IMPROVED ZOOM WINDOW */
+        /* ZOOM WINDOW - RIGHT COLUMN OVERLAY */
+        .product-info-column { position: relative; }
+        
         .magnified-view {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: white; z-index: 100; overflow: hidden;
-            display: none; border-radius: var(--card-radius);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            overflow: hidden;
+            display: none;
+            border-radius: var(--card-radius);
             border: 1px solid var(--tf-blue);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            pointer-events: none;
         }
         .magnified-view.active { display: block; }
 
         .magnified-image {
-            position: absolute; width: 250%; /* Zoom level */
-            height: 250%; object-fit: contain; pointer-events: none;
+            position: absolute;
+            width: 250%;
+            height: 250%;
+            object-fit: contain;
+            pointer-events: none;
         }
 
         .thumbs-wrapper { display: flex; gap: 10px; margin-top: 20px; }
@@ -397,14 +424,13 @@
         .thumb-item img { width: 100%; height: 100%; object-fit: contain; }
 
         /* Right Column Info */
-        .product-info-column { position: relative; }
         .product-badge { background: #eef2ff; color: var(--tf-blue); padding: 5px 12px; border-radius: 5px; font-weight: 700; font-size: 12px; }
         .key-specs { background: var(--tf-bg-light); padding: 20px; border-radius: 10px; margin: 20px 0; }
 
         .btn-square { width: 40px; height: 40px; background: #333; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; color: white; }
         .btn-square:hover { background: var(--tf-blue); }
 
-        /* TABS SECTION STYLES - YOUR EXISTING */
+        /* TABS SECTION STYLES - EXACT TEMPLATE */
         .tabs-section { padding: 80px 0; background: var(--tf-bg-light); }
         .nav-tabs { border-bottom: 2px solid #e5e7eb; margin-bottom: 40px; }
         .nav-tabs .nav-link { color: #666; font-weight: 700; font-size: 15px; padding: 15px 30px; }
@@ -416,6 +442,20 @@
         .tech-table td:first-child { font-weight: 600; color: var(--tf-blue); width: 35%; }
         .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
         .feature-card { background: linear-gradient(135deg, #f8fafc, #f1f5f9); padding: 25px; border-radius: 10px; border-left: 4px solid var(--tf-blue); }
+
+        /* ===== BUTTON HOVER - YELLOW ===== */
+        .btn-primary {
+            background: var(--tf-blue);
+            border-color: var(--tf-blue);
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--tf-yellow) !important;
+            border-color: var(--tf-yellow) !important;
+            color: var(--tf-dark) !important;
+        }
 
        /* ===== MOBILE RESPONSIVENESS - FIXED HEADER LAYOUT ===== */
 @media (max-width: 991px) {
@@ -563,10 +603,13 @@
     .header-icons i {
         font-size: 16px !important;
     }
+    
+    .magnified-view {
+        display: none !important;
+    }
 }
 
-
-        /* ===== 4. UPDATED FOOTER - EXACT TEMPLATE ===== */
+        /* ===== FOOTER - EXACT TEMPLATE ===== */
         .footer { 
             background: #0b111a; 
             color: #aaa; 
@@ -580,32 +623,98 @@
             margin-bottom: 30px; 
             font-weight: 700; 
         }
-        
-        .copyright { 
-            background: #05080c; 
-            border-top: 1px solid #1a222e; 
-            padding: 25px 0; 
-            margin-top: 60px; 
+
+        .footer-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+            gap: 40px;
         }
-        
-        /* FOOTER LINK COLOR OVERRIDE */
-        .footer a,
+
+        .footer p { 
+            color: #9ca3af; 
+            font-size: 14px; 
+            line-height: 1.8; 
+            margin-bottom: 10px; 
+        }
+
+        .footer i { 
+            color: #ffcc00; 
+            margin-right: 10px; 
+            width: 20px; 
+            text-align: center; 
+        }
+
+        /* Quick Links - Blue normal, Yellow on hover */
         .footer .btn-link {
-            color: var(--tf-blue) !important;
+            color: blue   ;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: 0.3s;
+            text-decoration: none;
             font-weight: 600;
         }
 
-        .footer a:hover,
         .footer .btn-link:hover {
-            color: var(--tf-yellow) !important;
-            text-decoration: underline;
+            color: var(--tf-yellow);
+            padding-left: 8px;
+            background: transparent;
         }
+
+        /* Social icons in footer */
+        .footer .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer .btn-square {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .footer .btn-square:hover {
+            background: var(--tf-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            background: #05080c;
+            padding: 25px;
+            margin-top: 60px;
+            color: #6b7280;
+            font-size: 13px;
+            text-align: center;
+            border-top: 1px solid #1a222e;
+        }
+
+        /* Footer Responsive */
+        @media (max-width: 992px) {
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 576px) {
+            .footer-container { grid-template-columns: 1fr; gap: 30px; }
+            .footer { padding-top: 60px; }
+        }
+
+        /* NO generic .footer a rule - only .footer .btn-link gets blue */
+        /* WeChat ID uses inline styles with !important - stays gray */
     </style>
 </head>
 <body>
 
-    <!-- ===== UPDATED HEADER - EXACT TEMPLATE ===== -->
-    <!-- ===== HEADER - FULL-WIDTH DROPDOWNS TEMPLATE ===== -->
+ <!-- ===== HEADER - FULL-WIDTH DROPDOWNS TEMPLATE ===== -->
 <header>
     <div id="navBox" class="header-fix">
         <div class="header-container">
@@ -769,7 +878,6 @@
     </div>
 </header>
 
-
     <!-- ===== HERO SECTION ===== -->
     <section class="hero-section">
         <div class="container hero-content">
@@ -809,25 +917,24 @@
                 <!-- Image Side -->
                 <div class="col-lg-6">
                     <div class="main-image-stage" id="imageContainer">
-                        <img id="mainImg" src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD.png" class="main-image">
-                        <!-- Zoom overlay will appear here on hover -->
+                        <img id="mainImg" src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD.png" class="main-image" alt="FW2601 PipeSense ASD">
                     </div>
                     <div class="thumbs-wrapper">
                         <div class="thumb-item active" onclick="updateImg(this, 'https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-1.png')">
-                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-1.png">
+                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-1.png" alt="Pipline 1">
                         </div>
                         <div class="thumb-item" onclick="updateImg(this, 'https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-2.png')">
-                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-2.png">
+                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-2.png" alt="Pipline 2">
                         </div>
                         <div class="thumb-item" onclick="updateImg(this, 'https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-3.png')">
-                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-3.png">
+                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD-pipline-3.png" alt="Pipline 3">
                         </div>
                     </div>
                 </div>
 
                 <!-- Info Side / Zoom Target -->
                 <div class="col-lg-6 product-info-column" id="infoColumn">
-                    <!-- This div appears on hover -->
+                    <!-- ZOOM WINDOW - RIGHT COLUMN OVERLAY -->
                     <div class="magnified-view" id="zoomWindow">
                         <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/ASD_Beam/FW2601/FW2601-CARD.png" id="zoomImg" class="magnified-image">
                     </div>
@@ -848,7 +955,9 @@
 
                         <p>High-performance fire alarm component designed for modern life safety systems. Part of the Maple Armor 2025 series, providing reliability and code compliance for complex building environments.</p>
                         
-                         
+                        <div class="d-flex gap-3 mt-4">
+                            <a href="/contact/index.html" class="btn btn-primary btn-lg px-5">Get Quote</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -933,48 +1042,93 @@
         </div>
     </section>
 
-    <!-- ===== UPDATED FOOTER - EXACT TEMPLATE ===== -->
+    <!-- ===== FOOTER - EXACT TEMPLATE ===== -->
     <footer class="footer">
-        <div class="container py-5">
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <h5>Tongfang BMS System Integration</h5>
-                    <p><i class="fa fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
-                    <p><i class="fa fa-phone-alt"></i> +251 9 11249722</p>
-                    <p><i class="fa fa-envelope"></i> info@tongfangbms.com</p>
+        <div class="footer-container">
+
+            <!-- Left: Contact Info -->
+            <div>
+                <h5>Tongfang BMS System Integration</h5>
+                <p><i class="fa fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                <p><i class="fa fa-phone-alt"></i> +251 9 11249722</p>
+                <p><i class="fa fa-envelope"></i> info@tongfangbms.com</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h5>Quick Links</h5>
+                <a class="btn-link" href="/index.html">Home</a><br>
+                <a class="btn-link" href="/about/index.html">About Us</a><br>
+                <a class="btn-link" href="/solutions/index.html">Solutions</a><br>
+                <a class="btn-link" href="/projects/index.html">Projects</a><br>
+                <a class="btn-link" href="/products/index.html">Products</a><br>
+                <a class="btn-link" href="/technologies/index.html">Technologies</a><br>
+                <a class="btn-link" href="/contact/index.html">Contact</a>
+            </div>
+
+            <!-- Business Hours -->
+            <div>
+                <h5>Business Hours</h5>
+                <p>Mon – Sat 8:30 AM – 5:30 PM</p>
+                <p> </p>
+                <p>Sunday: Closed</p>
+            </div>
+
+            <!-- Social & QR -->
+            <div>
+                <h5>Connect With Us</h5>
+                <p>Get fire safety & automation updates.</p>
+
+                <div style="display:flex; gap:20px; justify-content:center; margin-top:15px; flex-wrap:wrap;">
+                    <a href="weixin://dl/chat?wxid_monboaso8fwp22"
+                       title="Chat on WeChat"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-weixin"></i>
+                    </a>
+
+                    <a href="https://t.me/admassb"
+                       target="_blank"
+                       title="Chat on Telegram"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-telegram"></i>
+                    </a>
+
+                    <a href="https://wa.me/251911249722?text=Hello%20Tongfang%20BMS%20Team"
+                       target="_blank"
+                       title="Chat on WhatsApp"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-whatsapp"></i>
+                    </a>
                 </div>
-                <div class="col-lg-2 col-md-6">
-                    <h5>Quick Links</h5>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/index.html">Home</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/about/index.html">About Us</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/solutions/index.html">Solutions</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/products/index.html">Products</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/projects/index.html">Projects</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/technologies/index.html">Technologies</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/contact/index.html">Contact</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5>Business Hours</h5>
-                    <p>Mon – Sat 8:30 AM – 5:30 PM</p>
-                    <p> </p>
-                    <p>Sunday: Closed</p>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5>Newsletter</h5>
-                    <p>Get fire safety & automation updates.</p>
-                    <div class="position-relative">
-                        <input class="form-control" type="email" placeholder="Your email">
-                        <button class="btn btn-primary position-absolute end-0 top-0 h-100">Subscribe</button>
-                    </div>
-                    <div class="d-flex gap-2 mt-3">
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-twitter"></i></a>
-                    </div>
+
+                <!-- WeChat ID - NOT BLUE! Gray normally, yellow on hover -->
+                <a href="weixin://dl/chat?wxid_monboaso8fwp22"
+                   title="Chat on WeChat"
+                   style="font-size:12px;color:#6b7280 !important;text-align:center;display:block;margin-top:10px;text-decoration:none;"
+                   onmouseover="this.style.color='#ffcc00'"
+                   onmouseout="this.style.color='#6b7280'">
+                   WeChat ID: wxid_monboaso8fwp22
+                </a>
+
+                <!-- QR Code -->
+                <div style="text-align:center; margin-top:15px;">
+                    <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/home/QR-code.jpg"
+                         alt="WeChat QR Code"
+                         style="width:110px; height:110px; border-radius:10px; border:1px solid #ddd; padding:5px; background:#fff;">
+                    <p style="font-size:11px; color:#6b7280; margin-top:8px;">Scan QR to connect</p>
                 </div>
             </div>
         </div>
-        <div class="copyright text-center py-3">© 2026 Tongfang BMS System Integration PLC. All Rights Reserved.</div>
+
+        <div class="copyright">
+            © <span id="footerYear"></span> Tongfang BMS System Integration PLC. All Rights Reserved.
+        </div>
     </footer>
 
     <!-- SCRIPTS -->
@@ -983,7 +1137,6 @@
         // ===== HEADER SCROLL EFFECT =====
         window.addEventListener('scroll', function() {
             const header = document.getElementById('navBox');
-            
             if (window.scrollY > 50) { 
                 header.classList.add('scrolled'); 
             } else { 
@@ -991,23 +1144,23 @@
             }
         });
 
-           function toggleMobileMenu() {
-        const nav = document.getElementById('mainNav');
-        const header = document.getElementById('navBox');
-        const mobileToggle = document.querySelector('.mobile-toggle i');
-        
-        nav.classList.toggle('active');
-        
-        if(nav.classList.contains('active')) {
-            header.style.background = "#fff";
-            header.style.borderBottom = "1px solid rgba(0,0,0,0.1)";
-            mobileToggle.style.color = "#333";
-        } else {
-            header.style.background = "";
-            header.style.borderBottom = "";
-            mobileToggle.style.color = "#111827";
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const header = document.getElementById('navBox');
+            const mobileToggle = document.querySelector('.mobile-toggle i');
+            
+            nav.classList.toggle('active');
+            
+            if(nav.classList.contains('active')) {
+                header.style.background = "#fff";
+                header.style.borderBottom = "1px solid rgba(0,0,0,0.1)";
+                mobileToggle.style.color = "#333";
+            } else {
+                header.style.background = "";
+                header.style.borderBottom = "";
+                mobileToggle.style.color = "#111827";
+            }
         }
-    }
 
         // Close dropdowns when clicking outside on mobile
         document.addEventListener('click', function(event) {
@@ -1028,7 +1181,6 @@
                     const clickedElement = e.target;
                     const arrowIcon = this.querySelector('.fa-angle-down');
                     
-                    // If clicking the arrow icon, toggle dropdown
                     if (arrowIcon && (clickedElement === arrowIcon || arrowIcon.contains(clickedElement))) {
                         e.preventDefault();
                         e.stopPropagation();
@@ -1039,7 +1191,7 @@
             });
         });
 
-        // ===== ZOOM FUNCTIONALITY =====
+        // ===== ZOOM FUNCTIONALITY - RIGHT COLUMN OVERLAY =====
         const imageContainer = document.getElementById('imageContainer');
         const mainImg = document.getElementById('mainImg');
         const zoomWindow = document.getElementById('zoomWindow');
@@ -1054,9 +1206,9 @@
             if (window.innerWidth < 992) return; // Disable for mobile
             
             zoomWindow.classList.add('active');
-            const rect = imageContainer.getBoundingClientRect();
             
-            // Calculate mouse position relative to image
+            // Calculate mouse position relative to the image container
+            const rect = imageContainer.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
             
@@ -1094,7 +1246,6 @@
 
         // ===== PRODUCT BREADCRUMB SCROLL SPY =====
         window.addEventListener('scroll', function () {
-            /* ===== Header style toggle ===== */
             const header = document.getElementById('navBox');
             if (window.scrollY > 50) { 
                 header.classList.add('scrolled'); 
@@ -1102,14 +1253,13 @@
                 header.classList.remove('scrolled'); 
             }
 
-            /* ===== Breadcrumb scroll-spy for product page ===== */
             const productSection = document.getElementById('product-section');
             const productTabSection = document.querySelector('.tabs-section');
             
-            let currentSection = "#product-section"; // default
+            let currentSection = "#product-section";
             
             if (productTabSection) {
-                const productOffsetTop = productSection.offsetTop - 180; // header + nav height
+                const productOffsetTop = productSection.offsetTop - 180;
                 const tabsOffsetTop = productTabSection.offsetTop - 180;
                 
                 if (window.scrollY >= tabsOffsetTop) {
@@ -1128,33 +1278,8 @@
             });
         });
 
-        // ===== HELPER FUNCTIONS =====
-        function openSearch() {
-            alert('Search functionality coming soon!');
-        }
-
-        function toggleLanguage() {
-            alert('Language selector coming soon!');
-        }
-
-        function downloadDatasheet() {
-            alert('Datasheet download would start here. For now, this is a demo.');
-            // In production: window.open('/datasheets/FW2821.pdf', '_blank');
-        }
-
-        // Newsletter form submission
-        document.querySelector('.footer button.btn-primary').addEventListener('click', function() {
-            const emailInput = this.parentElement.querySelector('input');
-            const email = emailInput.value;
-            if(email && email.includes('@')) {
-                alert('Thank you for subscribing to our newsletter!');
-                emailInput.value = '';
-            } else {
-                alert('Please enter a valid email address.');
-            }
-        });
+        // ===== DYNAMIC COPYRIGHT YEAR =====
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
     </script>
-
-
 </body>
 </html>

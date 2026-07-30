@@ -86,7 +86,7 @@
         }
 
         .logo-img {
-            height: 60px;   /* best fit inside 80px header */
+            height: 60px;
             width: auto;
             object-fit: contain;
             display: block;
@@ -381,23 +381,38 @@
             width: 100%; height: 500px; border: 1px solid var(--tf-gray-light);
             border-radius: var(--card-radius); display: flex; align-items: center;
             justify-content: center; position: relative; background: #fff;
-            cursor: crosshair; overflow: hidden;
+            cursor: crosshair;
+            overflow: hidden;
         }
 
-        .main-image { max-width: 90%; max-height: 90%; object-fit: contain; }
+        .main-image { max-width: 90%; max-height: 90%; object-fit: contain; pointer-events: none; }
 
-        /* THE IMPROVED ZOOM WINDOW */
+        /* ZOOM WINDOW - RIGHT COLUMN OVERLAY */
+        .product-info-column { position: relative; }
+        
         .magnified-view {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: white; z-index: 100; overflow: hidden;
-            display: none; border-radius: var(--card-radius);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            overflow: hidden;
+            display: none;
+            border-radius: var(--card-radius);
             border: 1px solid var(--tf-blue);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            pointer-events: none;
         }
         .magnified-view.active { display: block; }
 
         .magnified-image {
-            position: absolute; width: 250%; /* Zoom level */
-            height: 250%; object-fit: contain; pointer-events: none;
+            position: absolute;
+            width: 250%;
+            height: 250%;
+            object-fit: contain;
+            pointer-events: none;
         }
 
         .thumbs-wrapper { display: flex; gap: 10px; margin-top: 20px; }
@@ -409,7 +424,6 @@
         .thumb-item img { width: 100%; height: 100%; object-fit: contain; }
 
         /* Right Column Info */
-        .product-info-column { position: relative; }
         .product-badge { background: #eef2ff; color: var(--tf-blue); padding: 5px 12px; border-radius: 5px; font-weight: 700; font-size: 12px; }
         .key-specs { background: var(--tf-bg-light); padding: 20px; border-radius: 10px; margin: 20px 0; }
 
@@ -434,6 +448,20 @@
         .notification-card { border-left: 4px solid #d97706; }
         .mounting-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
         .mounting-type { background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px; text-align: center; }
+
+        /* ===== BUTTON HOVER - YELLOW ===== */
+        .btn-primary {
+            background: var(--tf-blue);
+            border-color: var(--tf-blue);
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--tf-yellow) !important;
+            border-color: var(--tf-yellow) !important;
+            color: var(--tf-dark) !important;
+        }
 
       /* ===== MOBILE RESPONSIVENESS - FIXED HEADER LAYOUT ===== */
 @media (max-width: 991px) {
@@ -581,10 +609,13 @@
     .header-icons i {
         font-size: 16px !important;
     }
+    
+    .magnified-view {
+        display: none !important;
+    }
 }
 
-
-        /* ===== 4. UPDATED FOOTER - EXACT TEMPLATE ===== */
+        /* ===== FOOTER - EXACT TEMPLATE ===== */
         .footer { 
             background: #0b111a; 
             color: #aaa; 
@@ -598,26 +629,93 @@
             margin-bottom: 30px; 
             font-weight: 700; 
         }
-        
-        .copyright { 
-            background: #05080c; 
-            border-top: 1px solid #1a222e; 
-            padding: 25px 0; 
-            margin-top: 60px; 
+
+        .footer-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+            gap: 40px;
         }
-        
-        /* FOOTER LINK COLOR OVERRIDE */
-        .footer a,
+
+        .footer p { 
+            color: #9ca3af; 
+            font-size: 14px; 
+            line-height: 1.8; 
+            margin-bottom: 10px; 
+        }
+
+        .footer i { 
+            color: #ffcc00; 
+            margin-right: 10px; 
+            width: 20px; 
+            text-align: center; 
+        }
+
+        /* Quick Links - Blue normal, Yellow on hover */
         .footer .btn-link {
-            color: var(--tf-blue) !important;
+            color: blue ;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: 0.3s;
+            text-decoration: none;
             font-weight: 600;
         }
 
-        .footer a:hover,
         .footer .btn-link:hover {
-            color: var(--tf-yellow) !important;
-            text-decoration: underline;
+            color: var(--tf-yellow);
+            padding-left: 8px;
+            background: transparent;
         }
+
+        /* Social icons in footer */
+        .footer .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer .btn-square {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .footer .btn-square:hover {
+            background: var(--tf-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            background: #05080c;
+            padding: 25px;
+            margin-top: 60px;
+            color: #6b7280;
+            font-size: 13px;
+            text-align: center;
+            border-top: 1px solid #1a222e;
+        }
+
+        /* Footer Responsive */
+        @media (max-width: 992px) {
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 576px) {
+            .footer-container { grid-template-columns: 1fr; gap: 30px; }
+            .footer { padding-top: 60px; }
+        }
+
+        /* NO generic .footer a rule - only .footer .btn-link gets blue */
+        /* WeChat ID uses inline styles with !important - stays gray */
     </style>
 </head>
 <body>
@@ -786,10 +884,6 @@
     </div>
 </header>
 
-
-
-
-
     <!-- ===== HERO SECTION ===== -->
     <section class="hero-section">
         <div class="container hero-content">
@@ -808,7 +902,6 @@
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
                     <li class="breadcrumb-item"><a href="/products/index.html">Products</a></li>
-                    <!-- Added Fire Alarm parent link -->
                     <li class="breadcrumb-item parent-link"><a href="/products/fire-alarm/index.html">Fire Alarm</a></li>
                     <li class="breadcrumb-item active"><a href="#product-section">FW901W Detail</a></li>
                 </ol>
@@ -831,28 +924,18 @@
                 <!-- Image Side -->
                 <div class="col-lg-6">
                     <div class="main-image-stage" id="imageContainer">
-                        <img id="mainImg" src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Notification/FW901W/FW901-card.png" class="main-image">
-                        <!-- Zoom overlay will appear here on hover -->
+                        <img id="mainImg" src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Notification/FW901W/FW901-card.png" class="main-image" alt="FW901W Notification Base">
                     </div>
                     <div class="thumbs-wrapper">
                         <div class="thumb-item active" onclick="updateImg(this, 'https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Notification/FW901W/FW901-card.png')">
-                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Notification/FW901W/FW901-card.png">
+                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Notification/FW901W/FW901-card.png" alt="Main view">
                         </div>
-                        <!-- <div class="thumb-item" onclick="updateImg(this, 'https://via.placeholder.com/600x600?text=FW901W+2')">
-                            <img src="https://via.placeholder.com/100x100?text=Side+View">
-                        </div>
-                        <div class="thumb-item" onclick="updateImg(this, 'https://via.placeholder.com/600x600?text=FW901W+3')">
-                            <img src="https://via.placeholder.com/100x100?text=With+Device">
-                        </div>
-                        <div class="thumb-item" onclick="updateImg(this, 'https://via.placeholder.com/600x600?text=FW901W+4')">
-                            <img src="https://via.placeholder.com/100x100?text=Mounting">
-                        </div> -->
                     </div>
                 </div>
 
                 <!-- Info Side / Zoom Target -->
                 <div class="col-lg-6 product-info-column" id="infoColumn">
-                    <!-- This div appears on hover -->
+                    <!-- ZOOM WINDOW - RIGHT COLUMN OVERLAY -->
                     <div class="magnified-view" id="zoomWindow">
                         <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Notification/FW901W/FW901-card.png" id="zoomImg" class="magnified-image">
                     </div>
@@ -874,8 +957,7 @@
                         <p>The FW901W Notification Base is a universal mounting base designed for fire alarm sounders, strobes, and combination devices. It provides a secure, weatherproof mounting solution with easy installation and wiring access for notification appliances in various building environments.</p>
                         
                         <div class="d-flex gap-3 mt-4">
-                            <a href="/contact/index.html" class="btn btn-primary btn-lg px-5" style="background:var(--tf-blue);">Get Quote</a>
-                             
+                            <a href="/contact/index.html" class="btn btn-primary btn-lg px-5">Get Quote</a>
                         </div>
                     </div>
                 </div>
@@ -1090,13 +1172,10 @@
                                 <div class="card-body">
                                     <h6><i class="fa fa-bolt text-warning me-2"></i>Power Wiring</h6>
                                     <p class="small mb-2">14-22 AWG for notification appliance circuits.</p>
-                                    
                                     <h6><i class="fa fa-compress-alt text-info me-2"></i>Knockout Selection</h6>
                                     <p class="small mb-2">Use appropriate knockout size for conduit.</p>
-                                    
                                     <h6><i class="fa fa-shield-alt text-success me-2"></i>Grounding</h6>
                                     <p class="small mb-0">Properly ground according to NEC requirements.</p>
-                                    
                                     <h6><i class="fa fa-water text-info me-2"></i>Weatherproofing</h6>
                                     <p class="small mb-0">Use conduit seals for outdoor installations.</p>
                                 </div>
@@ -1233,48 +1312,93 @@
         </div>
     </section>
 
-    <!-- ===== UPDATED FOOTER - EXACT TEMPLATE ===== -->
+    <!-- ===== FOOTER - EXACT TEMPLATE ===== -->
     <footer class="footer">
-        <div class="container py-5">
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <h5>Tongfang BMS System Integration</h5>
-                    <p><i class="fa fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
-                    <p><i class="fa fa-phone-alt"></i> +251 9 11249722</p>
-                    <p><i class="fa fa-envelope"></i> info@tongfangbms.com</p>
+        <div class="footer-container">
+
+            <!-- Left: Contact Info -->
+            <div>
+                <h5>Tongfang BMS System Integration</h5>
+                <p><i class="fa fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                <p><i class="fa fa-phone-alt"></i> +251 9 11249722</p>
+                <p><i class="fa fa-envelope"></i> info@tongfangbms.com</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h5>Quick Links</h5>
+                <a class="btn-link" href="/index.html">Home</a><br>
+                <a class="btn-link" href="/about/index.html">About Us</a><br>
+                <a class="btn-link" href="/solutions/index.html">Solutions</a><br>
+                <a class="btn-link" href="/projects/index.html">Projects</a><br>
+                <a class="btn-link" href="/products/index.html">Products</a><br>
+                <a class="btn-link" href="/technologies/index.html">Technologies</a><br>
+                <a class="btn-link" href="/contact/index.html">Contact</a>
+            </div>
+
+            <!-- Business Hours -->
+            <div>
+                <h5>Business Hours</h5>
+                <p>Mon – Sat 8:30 AM – 5:30 PM</p>
+                <p> </p>
+                <p>Sunday: Closed</p>
+            </div>
+
+            <!-- Social & QR -->
+            <div>
+                <h5>Connect With Us</h5>
+                <p>Get fire safety & automation updates.</p>
+
+                <div style="display:flex; gap:20px; justify-content:center; margin-top:15px; flex-wrap:wrap;">
+                    <a href="weixin://dl/chat?wxid_monboaso8fwp22"
+                       title="Chat on WeChat"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-weixin"></i>
+                    </a>
+
+                    <a href="https://t.me/admassb"
+                       target="_blank"
+                       title="Chat on Telegram"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-telegram"></i>
+                    </a>
+
+                    <a href="https://wa.me/251911249722?text=Hello%20Tongfang%20BMS%20Team"
+                       target="_blank"
+                       title="Chat on WhatsApp"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-whatsapp"></i>
+                    </a>
                 </div>
-                <div class="col-lg-2 col-md-6">
-                    <h5>Quick Links</h5>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/index.html">Home</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/about/index.html">About Us</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/solutions/index.html">Solutions</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/products/index.html">Products</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/projects/index.html">Projects</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/technologies/index.html">Technologies</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/contact/index.html">Contact</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5>Business Hours</h5>
-                    <p>Mon – Sat 8:30 AM – 5:30 PM</p>
-                    <p> </p>
-                    <p>Sunday: Closed</p>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5>Newsletter</h5>
-                    <p>Get fire safety & automation updates.</p>
-                    <div class="position-relative">
-                        <input class="form-control" type="email" placeholder="Your email">
-                        <button class="btn btn-primary position-absolute end-0 top-0 h-100">Subscribe</button>
-                    </div>
-                    <div class="d-flex gap-2 mt-3">
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-twitter"></i></a>
-                    </div>
+
+                <!-- WeChat ID - NOT BLUE! Gray normally, yellow on hover -->
+                <a href="weixin://dl/chat?wxid_monboaso8fwp22"
+                   title="Chat on WeChat"
+                   style="font-size:12px;color:#6b7280 !important;text-align:center;display:block;margin-top:10px;text-decoration:none;"
+                   onmouseover="this.style.color='#ffcc00'"
+                   onmouseout="this.style.color='#6b7280'">
+                   WeChat ID: wxid_monboaso8fwp22
+                </a>
+
+                <!-- QR Code -->
+                <div style="text-align:center; margin-top:15px;">
+                    <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/home/QR-code.jpg"
+                         alt="WeChat QR Code"
+                         style="width:110px; height:110px; border-radius:10px; border:1px solid #ddd; padding:5px; background:#fff;">
+                    <p style="font-size:11px; color:#6b7280; margin-top:8px;">Scan QR to connect</p>
                 </div>
             </div>
         </div>
-        <div class="copyright text-center py-3">© 2026 Tongfang BMS System Integration PLC. All Rights Reserved.</div>
+
+        <div class="copyright">
+            © <span id="footerYear"></span> Tongfang BMS System Integration PLC. All Rights Reserved.
+        </div>
     </footer>
 
     <!-- SCRIPTS -->
@@ -1283,7 +1407,6 @@
         // ===== HEADER SCROLL EFFECT =====
         window.addEventListener('scroll', function() {
             const header = document.getElementById('navBox');
-            
             if (window.scrollY > 50) { 
                 header.classList.add('scrolled'); 
             } else { 
@@ -1291,23 +1414,23 @@
             }
         });
 
-           function toggleMobileMenu() {
-        const nav = document.getElementById('mainNav');
-        const header = document.getElementById('navBox');
-        const mobileToggle = document.querySelector('.mobile-toggle i');
-        
-        nav.classList.toggle('active');
-        
-        if(nav.classList.contains('active')) {
-            header.style.background = "#fff";
-            header.style.borderBottom = "1px solid rgba(0,0,0,0.1)";
-            mobileToggle.style.color = "#333";
-        } else {
-            header.style.background = "";
-            header.style.borderBottom = "";
-            mobileToggle.style.color = "#111827";
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const header = document.getElementById('navBox');
+            const mobileToggle = document.querySelector('.mobile-toggle i');
+            
+            nav.classList.toggle('active');
+            
+            if(nav.classList.contains('active')) {
+                header.style.background = "#fff";
+                header.style.borderBottom = "1px solid rgba(0,0,0,0.1)";
+                mobileToggle.style.color = "#333";
+            } else {
+                header.style.background = "";
+                header.style.borderBottom = "";
+                mobileToggle.style.color = "#111827";
+            }
         }
-    }
 
         // Close dropdowns when clicking outside on mobile
         document.addEventListener('click', function(event) {
@@ -1328,7 +1451,6 @@
                     const clickedElement = e.target;
                     const arrowIcon = this.querySelector('.fa-angle-down');
                     
-                    // If clicking the arrow icon, toggle dropdown
                     if (arrowIcon && (clickedElement === arrowIcon || arrowIcon.contains(clickedElement))) {
                         e.preventDefault();
                         e.stopPropagation();
@@ -1339,7 +1461,7 @@
             });
         });
 
-        // ===== ZOOM FUNCTIONALITY =====
+        // ===== ZOOM FUNCTIONALITY - RIGHT COLUMN OVERLAY =====
         const imageContainer = document.getElementById('imageContainer');
         const mainImg = document.getElementById('mainImg');
         const zoomWindow = document.getElementById('zoomWindow');
@@ -1354,9 +1476,9 @@
             if (window.innerWidth < 992) return; // Disable for mobile
             
             zoomWindow.classList.add('active');
-            const rect = imageContainer.getBoundingClientRect();
             
-            // Calculate mouse position relative to image
+            // Calculate mouse position relative to the image container
+            const rect = imageContainer.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
             
@@ -1394,7 +1516,6 @@
 
         // ===== PRODUCT BREADCRUMB SCROLL SPY =====
         window.addEventListener('scroll', function () {
-            /* ===== Header style toggle ===== */
             const header = document.getElementById('navBox');
             if (window.scrollY > 50) { 
                 header.classList.add('scrolled'); 
@@ -1402,14 +1523,13 @@
                 header.classList.remove('scrolled'); 
             }
 
-            /* ===== Breadcrumb scroll-spy for product page ===== */
             const productSection = document.getElementById('product-section');
             const productTabSection = document.querySelector('.tabs-section');
             
-            let currentSection = "#product-section"; // default
+            let currentSection = "#product-section";
             
             if (productTabSection) {
-                const productOffsetTop = productSection.offsetTop - 180; // header + nav height
+                const productOffsetTop = productSection.offsetTop - 180;
                 const tabsOffsetTop = productTabSection.offsetTop - 180;
                 
                 if (window.scrollY >= tabsOffsetTop) {
@@ -1428,32 +1548,8 @@
             });
         });
 
-        // ===== HELPER FUNCTIONS =====
-        function openSearch() {
-            alert('Search functionality coming soon!');
-        }
-
-        function toggleLanguage() {
-            alert('Language selector coming soon!');
-        }
-
-        function downloadDatasheet() {
-            alert('Datasheet download would start here. For now, this is a demo.');
-            // In production: window.open('/datasheets/FW2821.pdf', '_blank');
-        }
-
-        // Newsletter form submission
-        document.querySelector('.footer button.btn-primary').addEventListener('click', function() {
-            const emailInput = this.parentElement.querySelector('input');
-            const email = emailInput.value;
-            if(email && email.includes('@')) {
-                alert('Thank you for subscribing to our newsletter!');
-                emailInput.value = '';
-            } else {
-                alert('Please enter a valid email address.');
-            }
-        });
+        // ===== DYNAMIC COPYRIGHT YEAR =====
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
     </script>
-
 </body>
 </html>

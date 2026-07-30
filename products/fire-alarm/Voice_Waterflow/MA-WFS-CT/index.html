@@ -381,23 +381,38 @@
             width: 100%; height: 500px; border: 1px solid var(--tf-gray-light);
             border-radius: var(--card-radius); display: flex; align-items: center;
             justify-content: center; position: relative; background: #fff;
-            cursor: crosshair; overflow: hidden;
+            cursor: crosshair;
+            overflow: hidden;
         }
 
-        .main-image { max-width: 90%; max-height: 90%; object-fit: contain; }
+        .main-image { max-width: 90%; max-height: 90%; object-fit: contain; pointer-events: none; }
 
-        /* THE IMPROVED ZOOM WINDOW */
+        /* ZOOM WINDOW - RIGHT COLUMN OVERLAY */
+        .product-info-column { position: relative; }
+        
         .magnified-view {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: white; z-index: 100; overflow: hidden;
-            display: none; border-radius: var(--card-radius);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            overflow: hidden;
+            display: none;
+            border-radius: var(--card-radius);
             border: 1px solid var(--tf-blue);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            pointer-events: none;
         }
         .magnified-view.active { display: block; }
 
         .magnified-image {
-            position: absolute; width: 250%; /* Zoom level */
-            height: 250%; object-fit: contain; pointer-events: none;
+            position: absolute;
+            width: 250%;
+            height: 250%;
+            object-fit: contain;
+            pointer-events: none;
         }
 
         .thumbs-wrapper { display: flex; gap: 10px; margin-top: 20px; }
@@ -409,7 +424,6 @@
         .thumb-item img { width: 100%; height: 100%; object-fit: contain; }
 
         /* Right Column Info */
-        .product-info-column { position: relative; }
         .product-badge { background: #eef2ff; color: var(--tf-blue); padding: 5px 12px; border-radius: 5px; font-weight: 700; font-size: 12px; }
         
         /* Flow Switch Specific Badge */
@@ -525,6 +539,20 @@
             border-radius: 8px;
             padding: 15px;
             text-align: center;
+        }
+
+        /* ===== BUTTON HOVER - YELLOW ===== */
+        .btn-primary {
+            background: var(--tf-blue);
+            border-color: var(--tf-blue);
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--tf-yellow) !important;
+            border-color: var(--tf-yellow) !important;
+            color: var(--tf-dark) !important;
         }
 
         /* ===== MOBILE RESPONSIVENESS - FIXED HEADER LAYOUT ===== */
@@ -673,9 +701,13 @@
     .header-icons i {
         font-size: 16px !important;
     }
+    
+    .magnified-view {
+        display: none !important;
+    }
 }
 
-        /* ===== 4. UPDATED FOOTER - EXACT TEMPLATE ===== */
+        /* ===== FOOTER - EXACT TEMPLATE ===== */
         .footer { 
             background: #0b111a; 
             color: #aaa; 
@@ -689,32 +721,98 @@
             margin-bottom: 30px; 
             font-weight: 700; 
         }
-        
-        .copyright { 
-            background: #05080c; 
-            border-top: 1px solid #1a222e; 
-            padding: 25px 0; 
-            margin-top: 60px; 
+
+        .footer-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+            gap: 40px;
         }
-        
-        /* FOOTER LINK COLOR OVERRIDE */
-        .footer a,
+
+        .footer p { 
+            color: #9ca3af; 
+            font-size: 14px; 
+            line-height: 1.8; 
+            margin-bottom: 10px; 
+        }
+
+        .footer i { 
+            color: #ffcc00; 
+            margin-right: 10px; 
+            width: 20px; 
+            text-align: center; 
+        }
+
+        /* Quick Links - Blue normal, Yellow on hover */
         .footer .btn-link {
-            color: var(--tf-blue) !important;
+            color: blue ;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: 0.3s;
+            text-decoration: none;
             font-weight: 600;
         }
 
-        .footer a:hover,
         .footer .btn-link:hover {
-            color: var(--tf-yellow) !important;
-            text-decoration: underline;
+            color: var(--tf-yellow);
+            padding-left: 8px;
+            background: transparent;
         }
+
+        /* Social icons in footer */
+        .footer .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer .btn-square {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .footer .btn-square:hover {
+            background: var(--tf-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            background: #05080c;
+            padding: 25px;
+            margin-top: 60px;
+            color: #6b7280;
+            font-size: 13px;
+            text-align: center;
+            border-top: 1px solid #1a222e;
+        }
+
+        /* Footer Responsive */
+        @media (max-width: 992px) {
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 576px) {
+            .footer-container { grid-template-columns: 1fr; gap: 30px; }
+            .footer { padding-top: 60px; }
+        }
+
+        /* NO generic .footer a rule - only .footer .btn-link gets blue */
+        /* WeChat ID uses inline styles with !important - stays gray */
     </style>
 </head>
 <body>
 
-    <!-- ===== UPDATED HEADER - EXACT TEMPLATE ===== -->
- <!-- ===== HEADER - FULL-WIDTH DROPDOWNS TEMPLATE ===== -->
+    <!-- ===== HEADER - FULL-WIDTH DROPDOWNS TEMPLATE ===== -->
 <header>
     <div id="navBox" class="header-fix">
         <div class="header-container">
@@ -857,7 +955,7 @@
                     </div>
                 </div>
                 
-                <!-- Regular Navigation Links -->
+                /* Regular Navigation Links */
                 <a href="/technologies/index.html" class="nav-link-custom">Technologies</a>
                 <a href="/projects/index.html" class="nav-link-custom">Projects</a>
                 <a href="/about/index.html" class="nav-link-custom">About</a>
@@ -877,10 +975,6 @@
         </div>
     </div>
 </header>
-
-
-
-
 
     <!-- ===== HERO SECTION ===== -->
     <section class="hero-section">
@@ -922,28 +1016,18 @@
                 <!-- Image Side -->
                 <div class="col-lg-6">
                     <div class="main-image-stage" id="imageContainer">
-                        <img id="mainImg" src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Voice_Waterflow/MA-WFS-CT/MA-WFS-CT-card.png" class="main-image">
-                        <!-- Zoom overlay will appear here on hover -->
+                        <img id="mainImg" src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Voice_Waterflow/MA-WFS-CT/MA-WFS-CT-card.png" class="main-image" alt="MA-WFS-CT T-Tap Flow Switch">
                     </div>
                     <div class="thumbs-wrapper">
                         <div class="thumb-item active" onclick="updateImg(this, 'https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Voice_Waterflow/MA-WFS-CT/MA-WFS-CT-card.png')">
-                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Voice_Waterflow/MA-WFS-CT/MA-WFS-CT-card.png">
+                            <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Voice_Waterflow/MA-WFS-CT/MA-WFS-CT-card.png" alt="Main view">
                         </div>
-                        <!-- <div class="thumb-item" onclick="updateImg(this, 'https://via.placeholder.com/600x600?text=MA-WFS-CT+Side+View')">
-                            <img src="https://via.placeholder.com/100x100?text=Side+View">
-                        </div>
-                        <div class="thumb-item" onclick="updateImg(this, 'https://via.placeholder.com/600x600?text=MA-WFS-CT+Pipe+Mount')">
-                            <img src="https://via.placeholder.com/100x100?text=Pipe+Mount">
-                        </div>
-                        <div class="thumb-item" onclick="updateImg(this, 'https://via.placeholder.com/600x600?text=MA-WFS-CT+Internal')">
-                            <img src="https://via.placeholder.com/100x100?text=Internal+View">
-                        </div> -->
                     </div>
                 </div>
 
                 <!-- Info Side / Zoom Target -->
                 <div class="col-lg-6 product-info-column" id="infoColumn">
-                    <!-- This div appears on hover -->
+                    <!-- ZOOM WINDOW - RIGHT COLUMN OVERLAY -->
                     <div class="magnified-view" id="zoomWindow">
                         <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/products/fire-alarm/Voice_Waterflow/MA-WFS-CT/MA-WFS-CT-card.png" id="zoomImg" class="magnified-image">
                     </div>
@@ -965,8 +1049,7 @@
                         <p>The MA-WFS-CT T-Tap Flow Switch is a water flow detection device designed for fire sprinkler systems. It detects water movement in sprinkler pipes and triggers the fire alarm system when water flow indicates sprinkler activation, providing early warning of fire events.</p>
                         
                         <div class="d-flex gap-3 mt-4">
-                            <a href="/contact/index.html" class="btn btn-primary btn-lg px-5" style="background:var(--tf-blue);">Get Quote</a>
-                             
+                            <a href="/contact/index.html" class="btn btn-primary btn-lg px-5">Get Quote</a>
                         </div>
                     </div>
                 </div>
@@ -1392,48 +1475,93 @@
         </div>
     </section>
 
-    <!-- ===== UPDATED FOOTER - EXACT TEMPLATE ===== -->
+    <!-- ===== FOOTER - EXACT TEMPLATE ===== -->
     <footer class="footer">
-        <div class="container py-5">
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <h5>Tongfang BMS System Integration</h5>
-                    <p><i class="fa fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
-                    <p><i class="fa fa-phone-alt"></i> +251 9 11249722</p>
-                    <p><i class="fa fa-envelope"></i> info@tongfangbms.com</p>
+        <div class="footer-container">
+
+            <!-- Left: Contact Info -->
+            <div>
+                <h5>Tongfang BMS System Integration</h5>
+                <p><i class="fa fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                <p><i class="fa fa-phone-alt"></i> +251 9 11249722</p>
+                <p><i class="fa fa-envelope"></i> info@tongfangbms.com</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h5>Quick Links</h5>
+                <a class="btn-link" href="/index.html">Home</a><br>
+                <a class="btn-link" href="/about/index.html">About Us</a><br>
+                <a class="btn-link" href="/solutions/index.html">Solutions</a><br>
+                <a class="btn-link" href="/projects/index.html">Projects</a><br>
+                <a class="btn-link" href="/products/index.html">Products</a><br>
+                <a class="btn-link" href="/technologies/index.html">Technologies</a><br>
+                <a class="btn-link" href="/contact/index.html">Contact</a>
+            </div>
+
+            <!-- Business Hours -->
+            <div>
+                <h5>Business Hours</h5>
+                <p>Mon – Sat 8:30 AM – 5:30 PM</p>
+                <p> </p>
+                <p>Sunday: Closed</p>
+            </div>
+
+            <!-- Social & QR -->
+            <div>
+                <h5>Connect With Us</h5>
+                <p>Get fire safety & automation updates.</p>
+
+                <div style="display:flex; gap:20px; justify-content:center; margin-top:15px; flex-wrap:wrap;">
+                    <a href="weixin://dl/chat?wxid_monboaso8fwp22"
+                       title="Chat on WeChat"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-weixin"></i>
+                    </a>
+
+                    <a href="https://t.me/admassb"
+                       target="_blank"
+                       title="Chat on Telegram"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-telegram"></i>
+                    </a>
+
+                    <a href="https://wa.me/251911249722?text=Hello%20Tongfang%20BMS%20Team"
+                       target="_blank"
+                       title="Chat on WhatsApp"
+                       style="color:#9ca3af;font-size:30px;transition:0.3s;"
+                       onmouseover="this.style.color='#ffcc00';this.style.transform='scale(1.2)'"
+                       onmouseout="this.style.color='#9ca3af';this.style.transform='scale(1)'">
+                       <i class="fab fa-whatsapp"></i>
+                    </a>
                 </div>
-                <div class="col-lg-2 col-md-6">
-                    <h5>Quick Links</h5>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/index.html">Home</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/about/index.html">About Us</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/solutions/index.html">Solutions</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/products/index.html">Products</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/projects/index.html">Projects</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/technologies/index.html">Technologies</a>
-                    <a class="btn-link text-decoration-none text-secondary d-block mb-2" href="/contact/index.html">Contact</a>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5>Business Hours</h5>
-                    <p>Mon – Sat 8:30 AM – 5:30 PM</p>
-                    <p> </p>
-                    <p>Sunday: Closed</p>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h5>Newsletter</h5>
-                    <p>Get fire safety & automation updates.</p>
-                    <div class="position-relative">
-                        <input class="form-control" type="email" placeholder="Your email">
-                        <button class="btn btn-primary position-absolute end-0 top-0 h-100">Subscribe</button>
-                    </div>
-                    <div class="d-flex gap-2 mt-3">
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a class="btn-square text-secondary" href="#"><i class="fab fa-twitter"></i></a>
-                    </div>
+
+                <!-- WeChat ID - NOT BLUE! Gray normally, yellow on hover -->
+                <a href="weixin://dl/chat?wxid_monboaso8fwp22"
+                   title="Chat on WeChat"
+                   style="font-size:12px;color:#6b7280 !important;text-align:center;display:block;margin-top:10px;text-decoration:none;"
+                   onmouseover="this.style.color='#ffcc00'"
+                   onmouseout="this.style.color='#6b7280'">
+                   WeChat ID: wxid_monboaso8fwp22
+                </a>
+
+                <!-- QR Code -->
+                <div style="text-align:center; margin-top:15px;">
+                    <img src="https://pub-a5f450143ad2463386790a33e174fc15.r2.dev/img/home/QR-code.jpg"
+                         alt="WeChat QR Code"
+                         style="width:110px; height:110px; border-radius:10px; border:1px solid #ddd; padding:5px; background:#fff;">
+                    <p style="font-size:11px; color:#6b7280; margin-top:8px;">Scan QR to connect</p>
                 </div>
             </div>
         </div>
-        <div class="copyright text-center py-3">© 2026 Tongfang BMS System Integration PLC. All Rights Reserved.</div>
+
+        <div class="copyright">
+            © <span id="footerYear"></span> Tongfang BMS System Integration PLC. All Rights Reserved.
+        </div>
     </footer>
 
     <!-- SCRIPTS -->
@@ -1442,7 +1570,6 @@
         // ===== HEADER SCROLL EFFECT =====
         window.addEventListener('scroll', function() {
             const header = document.getElementById('navBox');
-            
             if (window.scrollY > 50) { 
                 header.classList.add('scrolled'); 
             } else { 
@@ -1450,7 +1577,6 @@
             }
         });
 
-        // ===== MOBILE MENU FUNCTIONS =====
         function toggleMobileMenu() {
             const nav = document.getElementById('mainNav');
             const header = document.getElementById('navBox');
@@ -1458,7 +1584,6 @@
             
             nav.classList.toggle('active');
             
-            // Force white background when menu is open
             if(nav.classList.contains('active')) {
                 header.style.background = "#fff";
                 header.style.borderBottom = "1px solid rgba(0,0,0,0.1)";
@@ -1466,11 +1591,7 @@
             } else {
                 header.style.background = "";
                 header.style.borderBottom = "";
-                if(window.scrollY > 50) {
-                    mobileToggle.style.color = "#111827";
-                } else {
-                    mobileToggle.style.color = "#fff";
-                }
+                mobileToggle.style.color = "#111827";
             }
         }
 
@@ -1493,7 +1614,6 @@
                     const clickedElement = e.target;
                     const arrowIcon = this.querySelector('.fa-angle-down');
                     
-                    // If clicking the arrow icon, toggle dropdown
                     if (arrowIcon && (clickedElement === arrowIcon || arrowIcon.contains(clickedElement))) {
                         e.preventDefault();
                         e.stopPropagation();
@@ -1504,7 +1624,7 @@
             });
         });
 
-        // ===== ZOOM FUNCTIONALITY =====
+        // ===== ZOOM FUNCTIONALITY - RIGHT COLUMN OVERLAY =====
         const imageContainer = document.getElementById('imageContainer');
         const mainImg = document.getElementById('mainImg');
         const zoomWindow = document.getElementById('zoomWindow');
@@ -1519,9 +1639,9 @@
             if (window.innerWidth < 992) return; // Disable for mobile
             
             zoomWindow.classList.add('active');
-            const rect = imageContainer.getBoundingClientRect();
             
-            // Calculate mouse position relative to image
+            // Calculate mouse position relative to the image container
+            const rect = imageContainer.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
             
@@ -1559,7 +1679,6 @@
 
         // ===== PRODUCT BREADCRUMB SCROLL SPY =====
         window.addEventListener('scroll', function () {
-            /* ===== Header style toggle ===== */
             const header = document.getElementById('navBox');
             if (window.scrollY > 50) { 
                 header.classList.add('scrolled'); 
@@ -1567,14 +1686,13 @@
                 header.classList.remove('scrolled'); 
             }
 
-            /* ===== Breadcrumb scroll-spy for product page ===== */
             const productSection = document.getElementById('product-section');
             const productTabSection = document.querySelector('.tabs-section');
             
-            let currentSection = "#product-section"; // default
+            let currentSection = "#product-section";
             
             if (productTabSection) {
-                const productOffsetTop = productSection.offsetTop - 180; // header + nav height
+                const productOffsetTop = productSection.offsetTop - 180;
                 const tabsOffsetTop = productTabSection.offsetTop - 180;
                 
                 if (window.scrollY >= tabsOffsetTop) {
@@ -1593,50 +1711,8 @@
             });
         });
 
-        // ===== HELPER FUNCTIONS =====
-        function openSearch() {
-            alert('Search functionality coming soon!');
-        }
-
-        function toggleLanguage() {
-            alert('Language selector coming soon!');
-        }
-
-        function downloadDatasheet() {
-            alert('Datasheet download would start here. For now, this is a demo.');
-            // In production: window.open('/datasheets/MA-WFS-CT.pdf', '_blank');
-        }
-
-        // Interactive Flow Demo
-        const flowIndicator = document.getElementById('flowIndicator');
-        const flowStatus = document.getElementById('flowStatus');
-        let flowState = 'no-flow';
-
-        flowIndicator.addEventListener('click', function() {
-            if (flowState === 'no-flow') {
-                this.style.background = 'linear-gradient(90deg, #10b981, #34d399, #6ee7b7)';
-                flowStatus.textContent = 'FLOW DETECTED';
-                flowStatus.style.color = '#10b981';
-                flowState = 'flow';
-            } else {
-                this.style.background = 'linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd)';
-                flowStatus.textContent = 'NO FLOW DETECTED';
-                flowStatus.style.color = '#1e40af';
-                flowState = 'no-flow';
-            }
-        });
-
-        // Newsletter form submission
-        document.querySelector('.footer button.btn-primary').addEventListener('click', function() {
-            const emailInput = this.parentElement.querySelector('input');
-            const email = emailInput.value;
-            if(email && email.includes('@')) {
-                alert('Thank you for subscribing to our newsletter!');
-                emailInput.value = '';
-            } else {
-                alert('Please enter a valid email address.');
-            }
-        });
+        // ===== DYNAMIC COPYRIGHT YEAR =====
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>

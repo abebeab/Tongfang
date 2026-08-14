@@ -2054,11 +2054,11 @@
     <!-- ====== CONTACT FORM HANDLER (wrapped in waitForConfig) ====== -->
     <script>
         $(document).ready(function() {
-            // === COUNTRY & COUNTRY CODE SYNC ===
+            // === TWO-WAY COUNTRY & COUNTRY CODE SYNC ===
             const countrySelect = document.getElementById('user_country');
             const codeSelect = document.getElementById('user_country_code');
 
-            // Build mapping from country name to code
+            // Build mapping from country name to code (nameToCode) and code to name (codeToName)
             const abbrToName = {
                 "AF": "Afghanistan",
                 "AL": "Albania",
@@ -2258,6 +2258,9 @@
             };
 
             const nameToCode = {};
+            const codeToName = {};
+
+            // Loop through code select options to build the mappings
             for (let opt of codeSelect.options) {
                 const text = opt.text;
                 const match = text.match(/^(\+\d+)\s*\(([A-Z]{2})\)$/);
@@ -2267,24 +2270,49 @@
                     const countryName = abbrToName[abbr];
                     if (countryName) {
                         nameToCode[countryName] = code;
+                        codeToName[code] = countryName;
                     }
                 }
             }
 
-            function syncCountryCode() {
+            // Flag to prevent infinite loops when syncing
+            let isUpdating = false;
+
+            // Sync country -> code
+            function syncCountryToCode() {
+                if (isUpdating) return;
                 const selectedCountry = countrySelect.value;
                 if (selectedCountry && nameToCode[selectedCountry]) {
+                    isUpdating = true;
                     codeSelect.value = nameToCode[selectedCountry];
+                    isUpdating = false;
                 }
             }
 
-            countrySelect.addEventListener('change', syncCountryCode);
-            // Initial sync
-            if (countrySelect.value) {
-                syncCountryCode();
+            // Sync code -> country
+            function syncCodeToCountry() {
+                if (isUpdating) return;
+                const selectedCode = codeSelect.value;
+                if (selectedCode && codeToName[selectedCode]) {
+                    isUpdating = true;
+                    countrySelect.value = codeToName[selectedCode];
+                    isUpdating = false;
+                }
             }
 
-            // === END COUNTRY SYNC ===
+            // Attach event listeners
+            countrySelect.addEventListener('change', syncCountryToCode);
+            codeSelect.addEventListener('change', syncCodeToCountry);
+
+            // Initial sync on page load (if country is preselected, set code)
+            if (countrySelect.value) {
+                syncCountryToCode();
+            } else if (codeSelect.value) {
+                // If code is preselected (e.g., +251) but country not set, set country
+                syncCodeToCountry();
+            }
+
+            // === END TWO-WAY SYNC ===
 
             window.waitForConfig(function() {
                 if (typeof EMAILJS_CONFIG === 'undefined') {
@@ -2415,6 +2443,7 @@
                         $alert.removeClass('alert-info alert-danger').addClass('alert alert-success')
                             .html(successMsg);
                         $('#contactForm')[0].reset();
+                        // Reset to default: Ethiopia
                         $('#user_country').val('Ethiopia');
                         $('#user_country_code').val('+251');
                         setTimeout(function() { $alert.fadeOut(); }, 7000);
